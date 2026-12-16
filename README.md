@@ -1,6 +1,6 @@
-﻿# K BANK / MERIDIAN
-
-K BANK / MERIDIAN is an academic banking system prototype with a **Spring Boot (Java 21) backend API**, a **JavaFX native desktop frontend**, and a **PostgreSQL** database. It includes customer/admin authentication, account management, online fund transfers/transaction history, and an additive **Didit sandbox KYC** verification flow.
+﻿MERIDI
+ 
+MERIDIAN is a banking system  with a **Spring Boot (Java 21) backend API**, a **JavaFX native desktop frontend**, and SQL. It includes customer/admin authentication, account management, online fund transfers/transaction history, and an additive **Didit sandbox KYC** verification flow.
 
 > Status note: this project is implemented and partially verified in this environment. See `docs/K_BANK_FINAL_ACCEPTANCE_REPORT.md` and `docs/TESTING_VERIFICATION_REPORT.md` for actual executed evidence and blockers.
 
@@ -34,7 +34,7 @@ Main runtime flow:
 - Spring Boot 4.1.1 (backend)
 - Spring Security + JWT (jjwt)
 - Spring JDBC + Flyway
-- PostgreSQL
+- Tsql
 - JavaFX 21 (frontend)
 - Maven
 - Didit Verification API (sandbox workflow)
