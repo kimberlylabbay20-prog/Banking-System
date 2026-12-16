@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body class="auth-body">
+<main class="auth-wrap" style="max-width:520px;">
+    <section class="card auth-card">
+        <h1 class="brand-lg">K BANK</h1>
+        <p class="muted t-center card-sub">Create your customer account</p>
+        <div id="msg"></div>
+        <form id="register-form" novalidate>
+            <div class="grid" style="grid-template-columns:1fr 1fr;">
+                <label>Username
+                    <input type="text" id="username" minlength="3" maxlength="50" autocomplete="username" required>
+                </label>
+                <label>Email
+                    <input type="email" id="email" autocomplete="email" required>
+                </label>
+                <label>Password
+                    <input type="password" id="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                </label>
+                <label>Phone <span class="card-sub">(optional)</span>
+                    <input type="text" id="phone" maxlength="30" autocomplete="tel">
+                </label>
+                <label>First name
+                    <input type="text" id="firstName" maxlength="100" required>
+                </label>
+                <label>Middle name <span class="card-sub">(optional)</span>
+                    <input type="text" id="middleName" maxlength="100">
+                </label>
+                <label>Last name
+                    <input type="text" id="lastName" maxlength="100" required>
+                </label>
+                <label>Address <span class="card-sub">(optional)</span>
+                    <input type="text" id="address" maxlength="255">
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px;">Create Account</button>
+        </form>
+        <p class="card-sub t-center" style="margin-top:14px;">Already registered?
+            <a href="/login">Sign in</a></p>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

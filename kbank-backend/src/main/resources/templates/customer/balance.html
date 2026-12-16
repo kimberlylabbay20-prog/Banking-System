@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Balance')}"></head>
+<body data-page="balance">
+<nav id="nav"></nav>
+<main class="container" style="max-width:700px;">
+    <div class="page-head">
+        <h1>Account Balance</h1>
+        <p><a href="/accounts">&larr; Back to accounts</a></p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="card" style="text-align:center;">
+        <div class="card-sub">Account number</div>
+        <div class="kv-value" id="balance-number">…</div>
+        <div class="card-sub" style="margin-top:14px;">Current balance</div>
+        <div class="acc-balance" id="balance-value" style="font-size:2.4rem; font-weight:700; color:var(--primary);">…</div>
+        <div style="margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="refresh-balance">Refresh</button>
+            <a class="btn btn-success" href="#" id="deposit-link" style="display:none;">Deposit</a>
+        </div>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

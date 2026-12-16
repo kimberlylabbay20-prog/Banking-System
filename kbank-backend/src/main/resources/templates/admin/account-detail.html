@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Account Details')}"></head>
+<body data-page="admin-account-detail">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Account Details</h1>
+        <p><a href="/admin/accounts">&larr; Back to accounts</a></p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="card">
+        <div class="kv">
+            <div class="kv-item">
+                <div class="kv-label">Account Number</div>
+                <div class="kv-value" id="acc-number">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Owner</div>
+                <div class="kv-value" id="acc-owner">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Type</div>
+                <div class="kv-value" id="acc-type">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Balance</div>
+                <div class="kv-value" id="acc-balance">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Status</div>
+                <div class="kv-value" id="acc-status">…</div>
+            </div>
+        </div>
+        <div id="acc-actions" class="account-actions" style="margin-top:12px;"></div>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿# Environment / secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+
+# Maven / Java build outputs
+**/target/
+*.class
+*.jar
+*.war
+
+# IDE / OS
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+logs/
+*.log
+*.tmp
+*.swp
+
+# Local DB / dumps / backups (do not commit data)
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.backup
+*.bak
+pgdata/
+postgres_data/
+**/postgres_data/
+
+# Node (not used, but safe)
+node_modules/
+
+# Local backup folders / internal agent state
+docs/_backup_*/
+.kilo/

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body data-page="dashboard">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Welcome, <span data-username>customer</span></h1>
+        <p>Your accounts and quick actions.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="grid" style="margin-bottom:20px;">
+        <div class="card stat">
+            <div class="card-sub">Quick actions</div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <a class="btn btn-primary" href="/accounts">View Accounts</a>
+                <a class="btn btn-success" href="/transfer">Transfer Money</a>
+                <a class="btn btn-outline" href="/transactions">Transaction History</a>
+                <a class="btn btn-outline" href="/profile">Profile</a>
+            </div>
+        </div>
+        <div class="card stat">
+            <div class="card-sub">Total accounts</div>
+            <h2 id="accounts-count">…</h2>
+        </div>
+    </div>
+
+    <div class="page-head"><h2 style="font-size:1.2rem;">Your accounts</h2></div>
+    <div id="accounts-grid" class="grid"></div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

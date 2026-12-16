@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accounts')}"></head>
+<body data-page="accounts">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>My Accounts</h1>
+        <p>All accounts in your name, with current balance and status.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div id="accounts-table-wrap" class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Type</th>
+                <th class="t-right">Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="accounts-body"></tbody>
+        </table>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

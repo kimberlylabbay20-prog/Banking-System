@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Account Details')}"></head>
+<body data-page="account-detail">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Account Details</h1>
+        <p><a href="/accounts">&larr; Back to accounts</a></p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="card">
+        <div class="kv">
+            <div class="kv-item">
+                <div class="kv-label">Account Number</div>
+                <div class="kv-value" id="acc-number">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Type</div>
+                <div class="kv-value" id="acc-type">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Balance</div>
+                <div class="kv-value" id="acc-balance">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Status</div>
+                <div class="kv-value" id="acc-status">…</div>
+            </div>
+            <div class="kv-item">
+                <div class="kv-label">Created</div>
+                <div class="kv-value" id="acc-created">…</div>
+            </div>
+        </div>
+        <div id="acc-actions" class="account-actions" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Recent activity</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Type</th>
+                    <th class="t-right">Amount</th>
+                    <th class="t-right">Before</th>
+                    <th class="t-right">After</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody id="tx-body"></tbody>
+            </table>
+        </div>
+        <p class="card-sub"><a href="/transactions">View full history &rarr;</a></p>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

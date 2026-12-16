@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' · K BANK'">K BANK</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:fragment="scripts">
+    <script th:src="@{/js/api.js}"></script>
+    <script th:src="@{/js/common.js}"></script>
+</div>
+</body>
+</html>

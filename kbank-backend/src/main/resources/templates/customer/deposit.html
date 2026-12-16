@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Deposit')}"></head>
+<body data-page="deposit">
+<nav id="nav"></nav>
+<main class="container" style="max-width:640px;">
+    <div class="page-head">
+        <h1>Deposit</h1>
+        <p>Add money to your account.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="card">
+        <form id="deposit-form" novalidate>
+            <label>Amount
+                <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" required
+                       placeholder="0.00">
+            </label>
+            <label>Description <span class="card-sub">(optional)</span>
+                <input type="text" id="description" maxlength="255" placeholder="e.g. cash deposit">
+            </label>
+            <button type="submit" class="btn btn-success btn-block">Deposit</button>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

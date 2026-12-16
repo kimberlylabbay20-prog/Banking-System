@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body class="auth-body">
+<main class="auth-wrap">
+    <section class="card auth-card">
+        <h1 class="brand-lg">K BANK</h1>
+        <p class="muted t-center card-sub">Sign in to your account</p>
+        <div id="msg"></div>
+        <form id="login-form" novalidate>
+            <label>Username
+                <input type="text" id="username" autocomplete="username" required>
+            </label>
+            <label>Password
+                <input type="password" id="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <p class="card-sub t-center" style="margin-top:14px;">New here?
+            <a href="/register">Create an account</a></p>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+/* ================================================================
+   K BANK — Admin Portal
+   Visual identity: dark navy, K BANK red, burgundy, gold, light gray
+   ================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ------------------------------------------------------------------
+   Root / stage backgrounds
+   ------------------------------------------------------------------ */
+.kb-root {
+    -fx-background-color: #0F172A;
+}
+
+/* ------------------------------------------------------------------
+   Login scene
+   ------------------------------------------------------------------ */
+.kb-login-scene {
+    -fx-background-color:
+        linear-gradient(to bottom right, #0F172A 0%, #111827 55%, #641821 120%);
+    -fx-alignment: center;
+}
+
+.kb-login-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-background-insets: 0;
+    -fx-padding: 40 42 34 42;
+    -fx-max-width: 420px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.45), 30, 0.15, 0, 8);
+}
+
+.kb-login-brand {
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0F172A;
+}
+
+.kb-login-portal {
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #A61B24;
+}
+
+.kb-login-accent {
+    -fx-pref-width: 56px;
+    -fx-pref-height: 4px;
+    -fx-background-color: #D89B32;
+    -fx-background-radius: 999;
+}
+
+.kb-login-prompt {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 6 0;
+}
+
+.kb-field {
+    -fx-pref-height: 44px;
+    -fx-background-color: #F3F6FA;
+    -fx-background-radius: 10;
+    -fx-border-color: #DCE3EC;
+    -fx-border-radius: 10;
+    -fx-padding: 0 14 0 14;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.kb-field:focused {
+    -fx-border-color: #A61B24;
+    -fx-background-color: #FFFFFF;
+}
+
+/* Password field with show/hide eye toggle */
+.kb-passwordbox {
+    -fx-pref-height: 44px;
+    -fx-background-color: #F3F6FA;
+    -fx-background-radius: 10;
+    -fx-border-color: #DCE3EC;
+    -fx-border-radius: 10;
+    -fx-padding: 0 4 0 0;
+}
+
+.kb-passwordbox-focus {
+    -fx-border-color: #A61B24;
+    -fx-background-color: #FFFFFF;
+}
+
+.kb-passwordbox-field {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-width: 0;
+    -fx-padding: 0 0 0 14;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.kb-passwordbox-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 6 8 6 8;
+}
+
+.kb-passwordbox-toggle:hover {
+    -fx-background-color: #E9EEF5;
+}
+
+.kb-login-status {
+    -fx-text-fill: #A61B24;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.kb-busy {
+    -fx-progress-color: #A61B24;
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------ */
+.kb-btn {
+    -fx-background-radius: 10;
+    -fx-padding: 10 18 10 18;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-cursor: hand;
+}
+
+.kb-btn-small {
+    -fx-padding: 5 12 5 12;
+    -fx-font-size: 12px;
+    -fx-background-radius: 8;
+}
+
+.kb-btn-primary {
+    -fx-background-color: #A61B24;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kb-btn-primary:hover {
+    -fx-background-color: #8A1620;
+}
+
+.kb-btn-primary:focused {
+    -fx-border-color: #D89B32;
+    -fx-border-width: 2;
+}
+
+.kb-btn-gold {
+    -fx-background-color: #D89B32;
+    -fx-text-fill: #0F172A;
+}
+
+.kb-btn-gold:hover {
+    -fx-background-color: #C2872A;
+}
+
+.kb-btn-danger {
+    -fx-background-color: #A61B24;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kb-btn-danger:hover {
+    -fx-background-color: #7E1219;
+}
+
+.kb-btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10;
+    -fx-text-fill: #334155;
+    -fx-font-weight: 600;
+}
+
+.kb-btn-outline:hover {
+    -fx-border-color: #A61B24;
+    -fx-text-fill: #A61B24;
+}
+
+.kb-btn:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------
+   Sidebar
+   ------------------------------------------------------------------ */
+.kb-sidebar {
+    -fx-background-color: #0F172A;
+    -fx-padding: 26 18 22 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.35), 16, 0.2, 3, 0);
+}
+
+.kb-sidebar-brand {
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kb-sidebar-accent {
+    -fx-pref-width: 42px;
+    -fx-pref-height: 4px;
+    -fx-background-color: #D89B32;
+    -fx-background-radius: 999;
+}
+
+.kb-sidebar-subtitle {
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #8B93A7;
+}
+
+.kb-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C7CDD9;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-pref-height: 44px;
+    -fx-background-radius: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 16 0 16;
+    -fx-cursor: hand;
+}
+
+.kb-nav-button:hover {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kb-nav-button:selected {
+    -fx-background-color: #A61B24;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(166, 27, 36, 0.5), 10, 0.3, 0, 2);
+}
+
+.kb-sidebar-footer {
+    -fx-background-color: #641821;
+    -fx-background-radius: 12;
+    -fx-padding: 14 14 14 14;
+}
+
+.kb-sidebar-username {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+.kb-sidebar-role {
+    -fx-text-fill: #D89B32;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-padding: 0 0 8 0;
+}
+
+.kb-logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F5C0C5;
+    -fx-border-color: #7E2430;
+    -fx-border-radius: 10;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+}
+
+.kb-logout-button:hover {
+    -fx-background-color: #A61B24;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #A61B24;
+}
+
+/* ------------------------------------------------------------------
+   Content area
+   ------------------------------------------------------------------ */
+.kb-content {
+    -fx-background-color: #F3F6FA;
+}
+
+.kb-page {
+    -fx-padding: 28 32 28 32;
+    -fx-spacing: 22;
+    -fx-background-color: #F3F6FA;
+}
+
+.kb-page-header {
+    -fx-spacing: 2;
+}
+
+.kb-page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0F172A;
+}
+
+.kb-page-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 14px;
+}
+
+.kb-page-status {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.kb-status-muted {
+    -fx-text-fill: #64748B;
+}
+
+.kb-status-error {
+    -fx-text-fill: #A61B24;
+}
+
+.kb-page-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 0 0 0;
+}
+
+/* ------------------------------------------------------------------
+   Summary cards
+   ------------------------------------------------------------------ */
+.kb-summary-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 6;
+    -fx-pref-width: 185px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 10, 0.2, 0, 3);
+}
+
+.kb-summary-accent {
+    -fx-pref-width: 38px;
+    -fx-pref-height: 4px;
+    -fx-background-radius: 999;
+}
+
+.kb-acc-navy {
+    -fx-background-color: #0F172A;
+}
+
+.kb-acc-success {
+    -fx-background-color: #22C55E;
+}
+
+.kb-acc-gold {
+    -fx-background-color: #D89B32;
+}
+
+.kb-acc-danger {
+    -fx-background-color: #A61B24;
+}
+
+.kb-summary-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.kb-summary-value {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+}
+
+/* ------------------------------------------------------------------
+   Status badges
+   ------------------------------------------------------------------ */
+.kb-badge {
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #FFFFFF;
+}
+
+.kb-badge-success {
+    -fx-background-color: #22C55E;
+}
+
+.kb-badge-warning {
+    -fx-background-color: #D89B32;
+}
+
+.kb-badge-danger {
+    -fx-background-color: #A61B24;
+}
+
+.kb-badge-neutral {
+    -fx-background-color: #64748B;
+}
+
+/* ------------------------------------------------------------------
+   Tables
+   ------------------------------------------------------------------ */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-border-insets: 0;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 8, 0.15, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0F172A;
+    -fx-background-radius: 14 14 0 0;
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 44px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12 0 12;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #EEF2F7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 46px;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #FAFBFD;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #F1F5FB;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #FCE9EA;
+    -fx-text-fill: #0F172A;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+    -fx-padding: 6 12 6 12;
+    -fx-border-color: transparent;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94A3B8;
+    -fx-padding: 24 0 24 0;
+}
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 999;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Money cells
+   ------------------------------------------------------------------ */
+.kb-money {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.kb-money-credit {
+    -fx-text-fill: #16A34A;
+}
+
+.kb-money-debit {
+    -fx-text-fill: #A61B24;
+}
+
+.kb-muted {
+    -fx-text-fill: #94A3B8;
+}
+
+/* ------------------------------------------------------------------
+   Dialogs
+   ------------------------------------------------------------------ */
+.kb-dialog {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+}
+
+.kb-dialog .header-panel {
+    -fx-background-color: #F3F6FA;
+    -fx-background-radius: 14 14 0 0;
+}
+
+.kb-dialog .header-panel .label {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0F172A;
+}
+
+.kb-dialog .content.label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+}
+
+.kb-dialog .button-bar .container {
+    -fx-padding: 12 18 14 18;
+}
+
+/* ------------------------------------------------------------------
+   Customer details
+   ------------------------------------------------------------------ */
+.kb-section {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+    -fx-padding: 18 20 20 20;
+    -fx-spacing: 14;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-border-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 8, 0.15, 0, 2);
+}
+
+.kb-section-title {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+}
+
+.kb-detail-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-min-width: 110px;
+}
+
+.kb-detail-value {
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+}
+
+.kb-detail-money {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+   Account balance card
+   ------------------------------------------------------------------ */
+.kb-balance-card {
+    -fx-background-color: #0F172A;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+    -fx-padding: 24 28 24 28;
+    -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.25), 14, 0.2, 0, 4);
+}
+
+.kb-balance-card .kb-balance-caption {
+    -fx-text-fill: #8B93A7;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-text-transform: uppercase;
+}
+
+.kb-balance-amount {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 40px;
+    -fx-font-weight: 800;
+}
+
+.kb-balance-sub {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}

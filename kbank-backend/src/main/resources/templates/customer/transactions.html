@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Transaction History')}"></head>
+<body data-page="transactions">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Transaction History</h1>
+        <p>Select an account to view its ledger.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div id="history-wrap" class="card">
+        <label>Account
+            <select id="account-select"></select>
+        </label>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Type</th>
+                    <th class="t-right">Amount</th>
+                    <th class="t-right">Before</th>
+                    <th class="t-right">After</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody id="tx-body"></tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <button type="button" class="btn btn-sm btn-outline" id="prev-page">Previous</button>
+            <span class="page-info" id="page-info">Page 1</span>
+            <button type="button" class="btn btn-sm btn-outline" id="next-page">Next</button>
+        </div>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>

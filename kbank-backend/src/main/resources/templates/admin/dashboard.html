@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin')}"></head>
+<body data-page="admin-dashboard">
+<nav id="nav"></nav>
+<main class="container">
+    <div class="page-head">
+        <h1>Admin Dashboard</h1>
+        <p>System overview and management.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="grid" style="margin-bottom:20px;">
+        <div class="card stat">
+            <div class="card-sub">Customers</div>
+            <h2 id="stat-customers">…</h2>
+        </div>
+        <div class="card stat">
+            <div class="card-sub">Accounts</div>
+            <h2 id="stat-accounts">…</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Manage</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/admin/customers">Customers</a>
+            <a class="btn btn-primary" href="/admin/accounts">Accounts</a>
+            <a class="btn btn-outline" href="/admin/transactions">Transactions</a>
+        </div>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

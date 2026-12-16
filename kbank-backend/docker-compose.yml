@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: kbank-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: banking_system_db
+      POSTGRES_USER: ${DB_USERNAME:-bank_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    ports:
+      # Host port 5433 maps to container 5432. This deliberately avoids clashing
+      # with a locally installed PostgreSQL that already occupies host port 5432.
+      # Spring Boot must then connect via jdbc:postgresql://localhost:5433/...
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-bank_user} -d banking_system_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  postgres_data:

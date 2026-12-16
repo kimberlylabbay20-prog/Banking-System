@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body data-page="profile">
+<nav id="nav"></nav>
+<main class="container" style="max-width:720px;">
+    <div class="page-head">
+        <h1>My Profile</h1>
+        <p>Update your personal details.</p>
+    </div>
+    <div id="msg"></div>
+
+    <div class="card">
+        <form id="profile-form" novalidate>
+            <label>Email
+                <input type="email" id="email" readonly class="readonly">
+            </label>
+            <div class="grid" style="grid-template-columns:1fr 1fr;">
+                <label>First name
+                    <input type="text" id="firstName" maxlength="100" required>
+                </label>
+                <label>Middle name <span class="card-sub">(optional)</span>
+                    <input type="text" id="middleName" maxlength="100">
+                </label>
+                <label>Last name
+                    <input type="text" id="lastName" maxlength="100" required>
+                </label>
+                <label>Phone <span class="card-sub">(optional)</span>
+                    <input type="text" id="phone" maxlength="30">
+                </label>
+                <label>Address <span class="card-sub">(optional)</span>
+                    <input type="text" id="address" maxlength="255">
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/customer.js}"></script>
+</body>
+</html>
