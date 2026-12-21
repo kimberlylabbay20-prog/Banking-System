@@ -1,0 +1,8 @@
+﻿# MERIDIAN desktop client configuration
+# Copy this file to `meridian-client.properties` next to the app executable (or working directory),
+# or to `%USERPROFILE%\.meridian\meridian-client.properties`.
+# For local development, leave as localhost.
+# For Render deployment, set to your deployed HTTPS URL, e.g.:
+# api.baseUrl=https://meridian-kbank-api.onrender.com
+
+api.baseUrl=http://localhost:8080

@@ -5,11 +5,13 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.Date;
 
 @Component
@@ -26,12 +28,16 @@ public class JwtService {
     public JwtService(@Value("${security.jwt.secret}") String secret,
                       @Value("${security.jwt.expiration-ms}") long expirationMs,
                       @Value("${security.jwt.issuer:kbank}") String issuer,
-                      @Value("${security.jwt.audience:kbank-api}") String audience) {
+                      @Value("${security.jwt.audience:kbank-api}") String audience,
+                      Environment environment) {
         if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < MIN_SECRET_BYTES) {
             throw new IllegalStateException("JWT secret must be configured and at least 32 bytes");
         }
+        boolean prod = Arrays.asList(environment.getActiveProfiles()).contains("prod");
         if (DEFAULT_SECRET.equals(secret)) {
-            // Allow local/dev startup but make the risk explicit in logs only; do not expose secret.
+            if (prod) {
+                throw new IllegalStateException("A strong JWT_SECRET must be configured in production (default secret is not allowed)");
+            }
             org.slf4j.LoggerFactory.getLogger(JwtService.class)
                     .warn("Default JWT secret is in use; configure a strong JWT_SECRET for non-local environments");
         }

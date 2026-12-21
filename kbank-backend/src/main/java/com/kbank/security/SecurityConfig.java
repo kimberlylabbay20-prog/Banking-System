@@ -44,20 +44,17 @@ public class SecurityConfig {
                 .cors(cors -> cors.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Web UI page shells and static assets. These pages contain NO
-                        // business data; every /api/** endpoint below remains protected
-                        // and is the real security boundary.
                         .requestMatchers("/", "/login", "/register",
                                 "/dashboard", "/accounts", "/accounts/**",
                                 "/transfer", "/transactions", "/profile",
                                 "/admin", "/admin/**",
                                 "/css/**", "/js/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**",
                                 "/v3/api-docs", "/v3/api-docs/**",
                                 "/v3/api-docs.yaml").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        // Didit webhooks are authenticated by HMAC signature + timestamp, not JWT.
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/didit").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

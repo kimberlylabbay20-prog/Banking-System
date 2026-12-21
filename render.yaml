@@ -1,0 +1,59 @@
+﻿# Render Blueprint for MERIDIAN / K BANK backend
+# REVIEW BEFORE APPLYING. Do NOT put secret values in this file.
+# autoDeploy is false to prevent accidental deploys.
+#
+# Existing Render PostgreSQL (target): meridian-db (PostgreSQL 18, Singapore, database banking_system_db_w8ox).
+# This blueprint does NOT provision a database. Use the existing meridian-db and set DB_* manually.
+# IMPORTANT: Spring Boot needs a JDBC URL. Set DB_URL manually in Render dashboard as:
+#   jdbc:postgresql://<INTERNAL_HOST>:5432/banking_system_db_w8ox?sslmode=require
+# Use the INTERNAL Postgres hostname from meridian-db (same Render region: Singapore).
+
+services:
+  - type: web
+    name: meridian-kbank-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    rootDir: kbank-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: false
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRATION
+        value: "86400000"
+      - key: JWT_ISSUER
+        value: kbank
+      - key: JWT_AUDIENCE
+        value: kbank-api
+      - key: ADMIN_BOOTSTRAP_USERNAME
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: DIDIT_API_BASE_URL
+        value: https://verification.didit.me
+      - key: DIDIT_API_KEY
+        sync: false
+      - key: DIDIT_WORKFLOW_ID
+        sync: false
+      - key: DIDIT_WEBHOOK_SECRET
+        sync: false
+      - key: DIDIT_WEBHOOK_SECRET_PREVIOUS
+        sync: false
+      - key: DIDIT_WEBHOOK_MAX_SKEW_SECONDS
+        value: "300"
+      - key: DIDIT_CALLBACK_URL
+        sync: false
+      - key: DIDIT_ENVIRONMENT
+        value: sandbox

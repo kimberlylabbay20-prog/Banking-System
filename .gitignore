@@ -53,3 +53,7 @@ node_modules/
 # Local backup folders / internal agent state
 docs/_backup_*/
 .kilo/
+
+# Local desktop client config (may contain deployment URL)
+meridian-client.properties
+**/meridian-client.properties

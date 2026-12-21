@@ -16,6 +16,7 @@ import com.kbank.ui.model.TransferResult;
 import com.kbank.ui.model.UserSession;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -23,11 +24,14 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 
 /**
  * Centralized HTTP client for the MERIDIAN REST backend.
@@ -37,6 +41,11 @@ import java.util.Map;
  * UI classes never make raw HTTP calls and never see the transport details.
  */
 public final class ApiClient {
+
+    public static final String DEFAULT_BASE_URL = "http://localhost:8080";
+    private static final String ENV_BASE_URL = "MERIDIAN_API_BASE_URL";
+    private static final String PROP_BASE_URL = "meridian.api.baseUrl";
+    private static final String CONFIG_FILE = "meridian-client.properties";
 
     private static final TypeReference<List<AdminCustomer>> CUSTOMER_LIST =
             new TypeReference<>() { };
@@ -52,13 +61,7 @@ public final class ApiClient {
     private final String baseUrl;
 
     public ApiClient(String baseUrl) {
-        String normalized = (baseUrl == null || baseUrl.isBlank())
-                ? "http://localhost:8080"
-                : baseUrl;
-        while (normalized.endsWith("/")) {
-            normalized = normalized.substring(0, normalized.length() - 1);
-        }
-        this.baseUrl = normalized;
+        this.baseUrl = normalizeBaseUrl(baseUrl);
         this.http = HttpClient.newBuilder()
                 .connectTimeout(CONNECT_TIMEOUT)
                 .version(HttpClient.Version.HTTP_1_1)
@@ -66,7 +69,62 @@ public final class ApiClient {
     }
 
     public static ApiClient withDefault() {
-        return new ApiClient("http://localhost:8080");
+        return new ApiClient(resolveBaseUrl());
+    }
+
+    /**
+     * Resolves the backend base URL without hardcoding production secrets/URLs.
+     * Precedence: system property -> environment variable -> config file next to app
+     * -> user-home config file -> local default.
+     */
+    public static String resolveBaseUrl() {
+        String fromProperty = System.getProperty(PROP_BASE_URL);
+        if (hasText(fromProperty)) {
+            return normalizeBaseUrl(fromProperty);
+        }
+        String fromEnv = System.getenv(ENV_BASE_URL);
+        if (hasText(fromEnv)) {
+            return normalizeBaseUrl(fromEnv);
+        }
+        String fromFile = readBaseUrlFromConfig(Path.of(CONFIG_FILE));
+        if (hasText(fromFile)) {
+            return normalizeBaseUrl(fromFile);
+        }
+        String userHome = System.getProperty("user.home");
+        if (hasText(userHome)) {
+            String fromHome = readBaseUrlFromConfig(Path.of(userHome, ".meridian", CONFIG_FILE));
+            if (hasText(fromHome)) {
+                return normalizeBaseUrl(fromHome);
+            }
+        }
+        return DEFAULT_BASE_URL;
+    }
+
+    static String readBaseUrlFromConfig(Path path) {
+        if (path == null || !Files.isRegularFile(path)) {
+            return null;
+        }
+        Properties props = new Properties();
+        try (InputStream in = Files.newInputStream(path)) {
+            props.load(in);
+            String value = props.getProperty("api.baseUrl");
+            return hasText(value) ? value.trim() : null;
+        } catch (Exception ignored) {
+            // Config is optional; fall back safely to local default.
+            return null;
+        }
+    }
+
+    static String normalizeBaseUrl(String value) {
+        String normalized = hasText(value) ? value.trim() : DEFAULT_BASE_URL;
+        while (normalized.endsWith("/")) {
+            normalized = normalized.substring(0, normalized.length() - 1);
+        }
+        return normalized;
+    }
+
+    private static boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 
     public String baseUrl() {
